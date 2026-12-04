@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OSINT Report Builder</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>OSINT Report Builder</h1><p>Пассивный анализ компании по публичным источникам. Всё работает в вашем браузере.</p></header>
+<main>
+<section class="card" id="form">
+  <label for="target">Домен компании</label>
+  <input id="target" placeholder="example.com" autocomplete="off">
+  <label for="comps">Конкуренты (по одному в строке или через запятую, до 5)</label>
+  <textarea id="comps" rows="3" placeholder="competitor1.com&#10;competitor2.com"></textarea>
+  <div class="row"><button id="run">Запустить анализ</button><span id="status"></span></div>
+  <p class="hint">Используются: Wayback Machine, Google DNS-over-HTTPS, RDAP, crt.sh, архивная копия главной страницы. Данные собираются только из открытых источников.</p>
+</section>
+<section class="card" id="tools"><h2>Инструменты OSINT</h2>
+  <input id="tq" placeholder="Поиск по инструментам..." aria-label="Поиск по инструментам">
+  <div id="tchips" class="chips"></div>
+  <p id="tcount" class="hint"></p>
+  <div id="tgrid" class="grid"></div>
+</section>
+<section class="card" id="logbox" hidden><h2>Ход работы</h2><ul id="log"></ul></section>
+<section id="report" hidden></section>
+</main>
+<footer>Используйте только законно и этично. Инструмент не взламывает и не обращается к закрытым данным.</footer>
+<script src="app.js"></script>
+<script src="tools.js"></script>
+</body>
+</html>
